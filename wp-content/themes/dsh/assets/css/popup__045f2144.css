@@ -1,0 +1,33 @@
+.fancybox-skin {
+    border-radius: 0 !important;
+}
+
+.msg .fancybox-inner {
+    font-size: 18px;
+    line-height: 1.55;
+    color: #000;
+    font-family: "Roboto",sans-serif;
+    font-weight: 300;
+    text-align: center;
+    /*max-width: 100% !important;*/
+    width: 100% !important;
+}
+
+.fancybox-inner img {
+    display: block;
+    margin-right: auto;
+    margin-left: auto;
+    margin-bottom: 30px;
+}
+
+.fancybox-wrap.msg {
+    max-width: 95% !important;
+    width: 60% !important;
+}
+
+@media screen and (max-width: 1024px) {
+    .fancybox-wrap.msg {
+        max-width: 95% !important;
+        width: 80% !important;
+    }
+}

@@ -1,0 +1,100 @@
+/* ********************* */
+.t-section__title,
+.t-name,
+.t569__title.t-name,
+.t-title {
+    color: #000000;
+}
+
+.t499 *,
+.t499 .t-section__descr,
+.t499 .t-descr,
+.t499 .t-name,
+.t499 .t-descr,
+.t498__title.t-name,
+.t498__title.t-name .kostenlos,
+.t015__uptitle.t-uptitle {
+    color: #000000 !important;
+}
+
+#rec11702016 .t231__tcoll {
+    border: 3px solid #303030;
+    color: #000000 !important;
+}
+
+.t273__answer-text.t-descr,
+.t273__answer-name.t-uptitle,
+.t511__title.t-name,
+#rec11702016 .t231__title {
+    color: #000000 !important;
+}
+
+.t006__uptitle,
+.t006__line_top::after {
+    background-color: #000000;
+}
+
+.t006__line_bottom {
+    border-top: 1px solid #000000;
+}
+
+.t273__question {
+    background: #000000 none repeat scroll 0 0;
+}
+
+.t-name.txt-black,
+.t-text-impact.txt-black,
+.txt-black {
+    color: #000000 !important;
+}
+
+
+/* Gray */
+
+
+.t-text-impact,
+.t-text,
+.t-descr,
+.kostenlos,
+.t-uptitle,
+.t182__buttons a:first-child + a * {
+    color: #303030 !important;
+}
+
+.scheme-container,
+.t-name {
+    color: #303030 !important;
+}
+
+.t182__title,
+.t184__title,
+.t184__uptitle.t-uptitle,
+.t184__descr,
+.t334__title,
+.t334__text,
+.t334__title,
+.t182__descr,
+.t334__text,
+.t006 .t-uptitle,
+.t273__question .t273__question-name,
+.t273__question .t273__question-text {
+    color: #fff !important;
+}
+/* *********************************** */
+
+.txt-red {
+    color: #ff0000;
+}
+
+#allrecords a.underline,
+a.underline {
+    text-decoration: underline;
+}
+
+#allrecords a.underline:hover,
+a.underline:hover {
+    text-decoration: none;
+}
+
+
+

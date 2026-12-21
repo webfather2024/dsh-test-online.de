@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html>
+<head lang="de">
+    <meta charset="utf-8"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>DSH4YOU | Vorbereitung bringt den Erfolg - Exam</title>
+
+    <meta http-equiv="cache-control" content="no-cache" />
+    <meta http-equiv="Pragma" content="no-cache"/>
+    <meta http-equiv="expires" content="0" />
+
+
+    <meta name="description" content="DSH4YOU | Vorbereitung bringt den Erfolg"/>
+    <meta name="keywords" content="DSH4YOU, DSH-Test, DSH-Vorbereitung, DSH-Prüfung">
+
+    <link rel="shortcut icon" href="style/img/favicon.ico" type="image/x-icon"/>
+    <link rel="icon" href="style/img/favicon.ico" type="image/x-icon"/>
+
+    <link rel="stylesheet" href="style/grid-3.0.min.css?version=0.007" type="text/css" media="all"/>
+    <link rel="stylesheet" href="style/blocks-2.8.css?version=0.007" type="text/css" media="all"/>
+    <link rel="stylesheet" href="style/font-awesome-4.7.0/css/font-awesome.min.css" />
+
+    <link rel="stylesheet" href="style/inline.css?version=0.007" type="text/css" media="all"/>
+
+    <link rel="stylesheet" href="style/header.css?version=0.007" type="text/css" media="all"/>
+    <script src="js/jquery-1.10.2.min.js"></script>
+    <script src="js/header.js?version=0.007"></script>
+
+    <link rel="stylesheet" href="js/slimmenu/css/slimmenu.min.css" type="text/css" media="all"/>
+    <script src="js/slimmenu/jquery.slimmenu.js"></script>
+
+
+
+    <link rel="stylesheet" href="style/inner-page.css?version=0.007" type="text/css" media="all"/>
+
+
+
+    <link rel="stylesheet" href="js/fancybox/style/jquery.fancybox.css" />
+    <link rel="stylesheet" href="style/popup.css?version=0.007" />
+    <script src="js/popup.js?version=0.007" type="text/javascript" ></script>
+    <script src="js/fancybox/jquery.fancybox.pack.js" type="text/javascript" ></script>
+
+    <link rel="stylesheet" href="style/txt-gray.css?version=0.007" type="text/css" media="all"/>
+
+	<link rel="stylesheet" href="js/jquery-ui/jquery-ui.min.css" type="text/css" media="all"/>
+    <link rel="stylesheet" href="js/jquery-ui/jquery-ui.structure.min.css" type="text/css" media="all"/>
+    <link rel="stylesheet" href="js/jquery-ui/jquery-ui.theme.min.css" type="text/css" media="all"/>
+    <script src="js/jquery-ui/jquery-ui.min.js"></script>
+
+    <!-- For underconstruction popup -> bind click on .underconstruction -->
+    <script src="js/popup.js?version=0.007"></script>
+
+	<link rel="stylesheet" href="style/login.css?version=0.007" type="text/css" media="all"/>
+	
+	<script type="text/javascript">
+        function fixFooterPosition() {
+            var contentHeight = $('.content-wrap').height();
+            var contentOffsetTop = $('.content-wrap').offset().top;
+            var footerHeight = $('.footer-wrap').height();
+            var windowHeight = $(window).height();
+
+            var sumHeight = contentOffsetTop + contentHeight + footerHeight;
+
+            if(windowHeight > sumHeight) {
+                $('.footer-wrap').css('top', windowHeight - sumHeight);
+            } else {
+                $('.footer-wrap').css('top', 0);
+            }
+        }
+
+		var dialog;
+        var nameId = "name";
+        var emailId = "email";
+        var emailRegex = /^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
+        var nameRegex = /^[a-z]([0-9a-z_\s])+$/i;
+        var nameLengthMin = 3;
+        var nameLengthMax = 30;
+        var emailLengthMin = 6;
+        var emailLengthMax = 150;
+        var nameRegexErrorTxt = "Benutzername kann a-z, 0-9, Leerzeichen beinhalten und muss mit einem Buchstaben beginnen.";
+        var emailRegexErrorTxt = "Format der Email-Adresse: nobody@example.com";
+
+        function resetValidation() {
+            var elmList = $(".ui-state-error");
+            $.each(elmList, function(index, value ) {
+                $(this).removeClass("ui-state-error");
+            });
+            $("#validationResult").text("").hide();
+        }
+
+        function updateTips(txt) {
+            $("#validationResult").text($("#validationResult").text() + " " + txt + " ").show();
+        }
+
+        function checkLength(oId, fieldName, min, max) {
+            var o = $("#"+oId);
+            if (o.val().length > max || o.val().length < min) {
+                o.addClass("ui-state-error" );
+                updateTips(fieldName + " muss zwischen " + min + " und " + max + " Zeichen haben.");
+                return false;
+            } else {
+                resetFieldValidation(o);
+                return true;
+            }
+        }
+
+        function checkRegexp(oId, regexp, txt) {
+            var o = $("#"+oId);
+            if (!(regexp.test(o.val()))) {
+                o.addClass( "ui-state-error" );
+                updateTips(txt);
+                return false;
+            } else {
+                resetFieldValidation(o);
+                return true;
+            }
+        }
+        
+        function resetFieldValidation(o) {
+            o.removeClass( "ui-state-error" );
+        }
+
+        function doValidate() {
+            resetValidation();
+            var valid = true;
+
+            valid = doValidateFieldName() && valid;
+            valid = doValidateFieldEmail() && valid;
+
+            return valid;
+        }
+
+        function doValidateField(oId, fieldName, lengthMin, lengthMax, fieldRegex, regexErrorTxt) {
+            return checkLength(oId, fieldName, lengthMin, lengthMax) && checkRegexp(oId, fieldRegex, regexErrorTxt);
+        }
+
+        function doValidateFieldName() {
+            return doValidateField(nameId, "Benutzername", nameLengthMin, nameLengthMax, nameRegex, nameRegexErrorTxt);
+        }
+
+        function doValidateFieldEmail() {
+            return doValidateField(emailId, "E-mail", emailLengthMin, emailLengthMax, emailRegex, emailRegexErrorTxt);
+        }
+
+        function login() {
+            if (doValidate()) {
+                $("#userEmail").val($("#email").val());
+                $("#userName").val($("#name").val());
+				$("#code").val($("#examCode").val());
+                $('#form').submit();
+            }
+        }
+        $(document).ready(function() {
+			dialog = $( "#dialog-form" ).dialog({
+                autoOpen: false,
+                width: 350,
+                resizable: false,
+                modal: true,
+                buttons: {
+                    "Anmelden": login,
+                    "Abbrechen": function() {
+                        dialog.dialog( "close" );
+                    }
+                },
+                close: function() {
+                    $('#dialog-form-form')[0].reset();
+                },
+				open: function(event, ui) {
+                    $('#dialog-form-form')[0].reset();
+                    resetValidation();
+                }
+            });
+			
+            setTimeout(function() {
+                fixFooterPosition();
+            }, 100);
+            $(window).resize(function () {
+                fixFooterPosition();
+            });
+        });
+    </script>
+
+
+</head>
+<body class="t-body"><div id="archive-copy-note" style="all:initial;display:block;position:relative;z-index:2147483647;background:#fff3cd;color:#5c4400;border-bottom:1px solid #e0c36c;padding:8px 14px;font:14px/1.4 Arial,sans-serif;text-align:center">Archivkopie von dsh-test-online.de aus dem Internet Archive (Stand: 2018–2024). Kein Angebot des ursprünglichen Betreibers – Inhalte, Kontakt- und Impressumsangaben sind veraltet und dienen nur der Dokumentation.</div>
+
+<script>
+  // This is called with the results from from FB.getLoginStatus().
+  function statusChangeCallback(response) {
+    // The response object is returned with a status field that lets the
+    // app know the current login status of the person.
+    // Full docs on the response object can be found in the documentation
+    // for FB.getLoginStatus().
+    if (response.status === 'connected') {
+      // Logged into your app and Facebook.
+		
+		FB.api('/me', {fields: 'name, email' }, function(response) {
+		  	$("#userId").val(response.userID);	
+			$("#userName").val(response.name);	
+			$("#userEmail").val(response.email);	
+			//logout();
+			$('#form').submit();
+		});
+		
+    } else if (response.status === 'not_authorized') {
+      FB.login(function(response){
+        FB.api('/me', {fields: 'name, email' }, function(response) {
+          $("#userId").val(response.userID);
+          $("#userName").val(response.name);
+          $("#userEmail").val(response.email);
+          //logout();
+          $('#form').submit();
+      });});
+    } else {
+      // The person is not logged into Facebook, so we're not sure if
+      // they are logged into this app or not.
+      document.getElementById('status').innerHTML = 'Please log ' +
+        'into Facebook.';
+    }
+  }
+
+  window.fbAsyncInit = function() {
+  FB.init({
+    appId      : '1901916366761834',
+    cookie     : true,  // enable cookies to allow the server to access 
+                        // the session
+    xfbml      : true,  // parse social plugins on this page
+    version    : 'v2.8' // use graph api version 2.8
+  });
+
+  // Now that we've initialized the JavaScript SDK, we call 
+  // FB.getLoginStatus().  This function gets the state of the
+  // person visiting this page and can return one of three states to
+  // the callback you provide.  They can be:
+  //
+  // 1. Logged into your app ('connected')
+  // 2. Logged into Facebook, but not your app ('not_authorized')
+  // 3. Not logged into Facebook and can't tell if they are logged into
+  //    your app or not.
+  //
+  // These three cases are handled in the callback function.
+
+  /*
+  FB.getLoginStatus(function(response) {
+    statusChangeCallback(response);
+  });
+*/
+  };
+
+  // Load the SDK asynchronously
+  (function(d, s, id) {
+    var js, fjs = d.getElementsByTagName(s)[0];
+    if (d.getElementById(id)) return;
+    js = d.createElement(s); js.id = id;
+    js.src = "//connect.facebook.net/en_US/sdk.js";
+    fjs.parentNode.insertBefore(js, fjs);
+  }(document, 'script', 'facebook-jssdk'));
+
+  
+  function logout() {
+	FB.logout(function(response) {
+		// user is now logged out
+    });
+  }
+  
+  function doRedirect(code) {
+  	$("#code").val(code);
+  
+	FB.getLoginStatus(function(response) {
+      statusChangeCallback(response);
+    });
+	
+  }
+</script>
+
+
+<div class="header">
+    <div class="container">
+        <div class="row">
+            <div class="logo navbar-left">
+                <a href="index.html"><img src="style/img/logo.png" alt="DSH4YOU Logo" /><h1>DSH4YOU ONLINE</h1></a>
+            </div>
+            <div class="menu navbar-right">
+
+                <ul id="navigation">
+                    <li><a href="uber-uns.html"><i class="fa fa-info-circle" aria-hidden="true"></i> Über uns</a></li>
+                    <li><a href="zahlungsarten.html"><i class="fa fa-credit-card" aria-hidden="true"></i> Zahlungsarten</a></li>
+                    <li><a href="index.html#anchor-01"><i class="fa fa-flag" aria-hidden="true"></i> Möglichkeiten</a></li>
+                    <!--<li><a href="forum/" target="_blank"><i class="fa fa-comments" aria-hidden="true"></i> Forum</a></li>-->
+                    <li><a href="partner.html"><i class="fa fa-briefcase" aria-hidden="true"></i> Partner</a></li>
+                    <li><a href="kontakt.html"><i class="fa fa-envelope" aria-hidden="true"></i> Kontakt</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="allrecords" class="t-records" style="padding-top: 120px;">
+
+    <div class="content-wrap">
+
+    <!-- Ttitle -->
+    <div class="t-container">
+
+        <div class="t-row">
+            <div class="t-col t-col_12 ">
+                <div class="t006__text-impact t-text-impact t-text-impact_md txt-black line-height-normal">
+                    DSH-Online-Test<br/>
+                    <span class="subtitle">Deine Möglichkeiten</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="t-row">
+            <div class="t-col t-col_12 ">
+                <div class="t006__line_bottom"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Content -->
+    <div class="t-row" style="clear: both">
+        <div class="t-container content">
+
+                <div class="t498__col t-col t-col_3 ">
+                    <div class="t498__col-wrapper_fisrt t498__col-wrapper">
+                        <div class="t498__bgimg t-margin_auto t-bgimg megaphone exam-link"></div>
+                        <div class="t498__title t-name t-name_xl">
+                            <a class="exam-link" href="javascript: void(0);" class="underline">
+                                DSH-Online-Test<br/>kostenlos
+                                <!-- Вставить в атрибуте onlogin в метод doRedirect(...) правильный код экзамена -->
+								<!--fb:login-button class="fb-login-button" scope="public_profile,email" onlogin="doRedirect('dsh-auto-voll-001');"></fb:login-button-->
+                            </a>
+                        </div>
+                        <div class="t-descr border text-align-left">
+                            <span class="bold">Manchmal fehlt es nur
+                                an Konzentration.</span><br/><br/>
+                            Hier kannst du
+                            kostenlos und in
+                            Echtzeit alle vier
+                            Prüfungsbereiche
+                            simulieren.
+                            Dabei wird deine
+                            Grammatik korrigiert.
+                            Andere
+                            Prüfungsbereiche
+                            wertest du selbst
+                            anhand der
+                            Lösungsvorschläge
+                            aus.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="t498__col t-col t-col_3 ">
+                    <div class="t498__line"></div>
+                    <div class="t498__col-wrapper">
+                        <div class="t498__bgimg t-margin_auto t-bgimg music_volume_up ico-disabled" ></div>
+                        <div class="t498__title t-name t-name_xl">
+                            <a class="_exam-link link-disabled" href="javascript: void(0);">
+                                Hörverstehen
+                                <!-- Вставить в атрибуте onlogin в метод doRedirect(...) правильный код экзамена -->
+                                
+								<!--span class="fb-login-button" data-max-rows="1" data-size="icon" data-show-faces="false" data-auto-logout-link="false" onlogin="doRedirect('dsh-exam-code-001');"></span-->
+                                <br/><br/>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="t498__col t-col t-col_3 ">
+                    <div class="t498__line"></div>
+                    <div class=" t498__col-wrapper">
+                        <div class="t498__bgimg t-margin_auto t-bgimg basic_spread_text_bookmark ico-disabled"></div>
+                        <div class="t498__title t-name t-name_xl">
+                            <a class="_exam-link link-disabled" href="javascript: void(0);">
+                                Textproduktion
+                                <!-- Вставить в атрибуте onlogin в метод doRedirect(...) правильный код экзамена -->
+                                <!--span class="fb-login-button" data-max-rows="1" data-size="icon" data-show-faces="false" data-auto-logout-link="false" onlogin="doRedirect('dsh-exam-code-002');"></span-->
+                                <br/><br/>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="t498__line line_pc"></div>
+                </div>
+
+                <div class="t498__col t-col t-col_3 ">
+                    <div class="t498__line line_mobile"></div>
+                    <div class=" t498__col-wrapper" style="cursor: default !important;">
+                        <div class="t498__bgimg t-margin_auto t-bgimg ecommerce_cart underconstruction" style="cursor: pointer;"
+                             data-original="style/img/ecommerce_cart_check.svg"></div>
+                        <div class="t498__title t-name t-name_xl">
+                            <a class="_exam-link underconstruction" href="javascript: void(0);" style="color: #000000;">
+                                DSH-Online-Test
+                                99,-Euro
+                                <!-- Вставить в атрибуте onlogin в метод doRedirect(...) правильный код экзамена -->
+                                <!--span class="fb-login-button" data-max-rows="1" data-size="icon" data-show-faces="false" data-auto-logout-link="false" onlogin="doRedirect('dsh-exam-code-003');"></span-->
+                                <!--br/--><!--br/-->
+                            </a>
+                        </div>
+                        <div class="t-descr border text-align-left">
+                            <span class="bold">Manchmal fehlt nur
+                                eine Kleinigkeit.</span><br/><br/>
+                            Hier steht dir nicht nur
+                            die Prüfungssimulation
+                            in Echtzeit zur
+                            Verfügung, sondern
+                            auch die Bewertung und
+                            Einschätzung deiner
+                            Leistung von unseren
+                            DSH-Profis.
+                            Bei dieser Prüfungssimulation
+                            hast du eine
+                            Chance mit gutem
+                            Ergebnis einen
+                            Prüfungsplatz zu
+                            sichern.
+                        </div>
+                        <br/>
+                        <br/>
+                    </div>
+                </div>
+
+        </div>
+    </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-wrap">
+        <div id="rec11617177" class="r" data-animationappear="off" data-record-type="463" data-bg-color="#171717"><!-- T463 -->
+            <div class="t463" id="t-footer_11617177">
+                <div class="t463__maincontainer t463__c12collumns">
+                    <div class="t463__content">
+                        <div class="t463__colwrapper">
+                            <div class="t463__col t463__col-01"><a href="#">
+                                <img src="style/img/logo.png" class="t463__logo t463__img" alt="DSH4YOU"></a></div>
+                            <div class="t463__col t463__col_center t-align_center">
+                                <div class="t463__typo t463__copyright t-name t-name_xs">
+                                    <ul class="navigation-bottom">
+                                        <li><a href="uber-uns.html"><i class="fa fa-info-circle" aria-hidden="true"></i> Über uns</a></li>
+                                        <li><a href="zahlungsarten.html"><i class="fa fa-credit-card" aria-hidden="true"></i> Zahlungsarten</a></li>
+                                        <li><a href="index.html#anchor-01"><i class="fa fa-flag" aria-hidden="true"></i> Möglichkeiten</a></li>
+                                        <!--<li><a href="forum/" target="_blank"><i class="fa fa-comments" aria-hidden="true"></i> Forum</a></li>-->
+                                        <li><a href="partner.html"><i class="fa fa-briefcase" aria-hidden="true"></i> Partner</a></li>
+                                        <li><a href="kontakt.html"><i class="fa fa-envelope" aria-hidden="true"></i> Kontakt</a></li>
+                                        <li><a href="impressum.html"><i class="fa fa-vcard" aria-hidden="true"></i> Impressum</a></li>
+                                        <li><a href="agb.html"><i class="fa fa-wpforms" aria-hidden="true"></i> AGB</a></li>
+                                        <li><a href="datenschutzerklaerung.html"><i class="fa fa-wpforms" aria-hidden="true"></i> Datenschutzerklärung</a></li>
+                                        <li><a href="widerrufsbelehrung.html"><i class="fa fa-wpforms" aria-hidden="true"></i> Widerrufsbelehrung</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="t463__col t-align_right">
+                                <div class="t463__right_social_links">
+                                    <div class="t463__right_social_links_wrap">
+                                        <div class="t463__right_social_links_item">
+                                            <a href="https://www.facebook.com/DSH.Hannover" target="_blank" title="DSH4YOU ONLINE - Facebook">
+                                                <img src="style/img/fb-02.png" alt="DSH4YOU ONLINE - Facebook" style="width: 30px;"/>
+                                                <!--<svg style="fill:#ffffff;" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="30px" height="30px" viewBox="0 0 48 48" enable-background="new 0 0 48 48" xml:space="preserve"> <desc>Facebook</desc> <path d="M47.761,24c0,13.121-10.638,23.76-23.758,23.76C10.877,47.76,0.239,37.121,0.239,24c0-13.124,10.638-23.76,23.764-23.76 C37.123,0.24,47.761,10.876,47.761,24 M20.033,38.85H26.2V24.01h4.163l0.539-5.242H26.2v-3.083c0-1.156,0.769-1.427,1.308-1.427 h3.318V9.168L26.258,9.15c-5.072,0-6.225,3.796-6.225,6.224v3.394H17.1v5.242h2.933V38.85z"/> </svg>-->
+                                            </a></div>
+                                        <div class="t463__right_social_links_item">
+                                            <a href="https://www.youtube.com/channel/UCJ1_xCY1edaJz7do6tIf9RQ" target="_blank">
+                                                <img src="style/img/yt-01.png" alt="DSH4YOU ONLINE - YouTube" style="width: 30px;" />
+                                                <!--<svg style="fill:#ffffff;" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="30px" height="30px" viewBox="-455 257 48 48" enable-background="new -455 257 48 48" xml:space="preserve"> <desc>Youtube</desc> <path d="M-431,257.013c13.248,0,23.987,10.74,23.987,23.987s-10.74,23.987-23.987,23.987s-23.987-10.74-23.987-23.987 S-444.248,257.013-431,257.013z M-419.185,275.093c-0.25-1.337-1.363-2.335-2.642-2.458c-3.054-0.196-6.119-0.355-9.178-0.357 c-3.059-0.002-6.113,0.154-9.167,0.347c-1.284,0.124-2.397,1.117-2.646,2.459c-0.284,1.933-0.426,3.885-0.426,5.836 s0.142,3.903,0.426,5.836c0.249,1.342,1.362,2.454,2.646,2.577c3.055,0.193,6.107,0.39,9.167,0.39c3.058,0,6.126-0.172,9.178-0.37 c1.279-0.124,2.392-1.269,2.642-2.606c0.286-1.93,0.429-3.879,0.429-5.828C-418.756,278.971-418.899,277.023-419.185,275.093z M-433.776,284.435v-7.115l6.627,3.558L-433.776,284.435z"/> </svg>-->
+                                            </a></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer_bottom_holder">
+            <div class="footer_bottom">
+                <div class="textwidget">
+                    <span>© Copyright DSH4YOU ONLINE | Alex Korolev</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script type="text/javascript">
+
+        function bindExamLinksEvent() {
+            $('.exam-link').click(function() {
+                dialog.dialog( "open" );
+            });
+            $('#fb-login-link').click(function() {
+				dialog.dialog( "close" );
+				FB.login(function(response) {
+                    doRedirect('dsh-auto-voll-001')
+                });
+
+            });
+        }
+
+        $(document).ready(function() {
+            bindExamLinksEvent();
+        });
+
+    </script>
+
+<!-- Google Analytics -->
+<script>
+    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+            m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+    })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+    ga('create', 'UA-91844227-1', 'auto');
+    ga('send', 'pageview');
+</script>
+
+<form id="form" method="POST" action="http://exam.dsh-test-online.de/dsh/exam/login.action">
+    <input type="hidden" name="userId" id="userId" value="" />
+    <input type="hidden" name="userName" id="userName" value="" />
+    <input type="hidden" name="userEmail" id="userEmail" value="" />
+    <input type="hidden" name="code" id="code" value="" />
+</form>
+
+<div id="dialog-form" title="Anmeldung">
+    <p class="validateTips">Um mit dem DSH-Online-Test zu beginnen, fülle folgende Informationen aus:</p>
+    <a id="fb-login-link" href="javascript: void(0);">
+        <fb:login-button class="fb-login-button" size="icon" scope="public_profile,email" onlogin="doRedirect('dsh-auto-voll-001');"></fb:login-button> Mit Facebook anmelden
+    </a>
+    <div class="or-container">
+        <div class="or-container-line"></div><div class="or-container-txt">oder</div><div class="or-container-line"></div>
+    </div>
+	<div id="validationResult"></div>
+    <form id="dialog-form-form">
+        <fieldset>
+            <input type="text" name="userName" id="name" placeholder="Benutzername" class="text ui-widget-content ui-corner-all"/>
+            <input type="text" name="userEmail" id="email" placeholder="E-Mail" class="text ui-widget-content ui-corner-all"/>
+			<input type="hidden" name="code" id="examCode" value="dsh-auto-voll-001"/>
+
+            <!-- Allow form submission with keyboard without duplicating the dialog button -->
+            <!--input type="submit" tabindex="-1" style="position:absolute; top:-1000px"-->
+        </fieldset>
+    </form>
+</div>
+</body>
+</html>
